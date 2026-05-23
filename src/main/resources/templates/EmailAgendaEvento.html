@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Agenda de Evento</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .header {
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+        }
+        .event-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .event-title {
+            color: #1e293b;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .event-detail {
+            margin-bottom: 8px;
+            display: flex;
+        }
+        .event-detail strong {
+            min-width: 100px;
+            color: #64748b;
+        }
+        .footer {
+            background-color: #f1f5f9;
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Nova Agenda de Evento</h1>
+    </div>
+
+    <div class="content">
+        <p>Olá, <strong th:text="${funcionario.primeiroNome}">Colaborador</strong>!</p>
+
+        <p>Uma nova agenda de evento foi compartilhada com você pelo seu supervisor <strong th:text="${masterUser.primeiroNome}">Chefe</strong>.</p>
+
+        <div class="event-box">
+            <div class="event-title" th:text="${evento.titulo}">Título do Evento</div>
+
+            <div class="event-detail">
+                <strong>Data:</strong>
+                <span th:text="${#temporals.format(evento.dataHora, 'dd/MM/yyyy HH:mm')}">01/01/2024 10:00</span>
+            </div>
+
+            <div class="event-detail">
+                <strong>Local:</strong>
+                <span th:text="${evento.local}">Local do Evento</span>
+            </div>
+
+            <div class="event-detail">
+                <strong>Descrição:</strong>
+                <span th:text="${evento.descricao}">Descrição detalhada do evento...</span>
+            </div>
+        </div>
+
+        <p>Por favor, confirme sua presença ou entre em contato caso tenha dúvidas.</p>
+
+        <div style="text-align: center;">
+            <a href="#" class="button">Ver Detalhes na Plataforma</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 PoliticBase. Todos os direitos reservados.</p>
+        <p>Este é um e-mail automático de notificação de agenda.</p>
+    </div>
+</div>
+</body>
+</html>

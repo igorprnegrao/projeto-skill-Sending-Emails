@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: MailTestImpl
+
+  # Configurações do banco de dados H2 em memória
+  datasource:
+    url: jdbc:h2:mem:politicbase_db
+    driverClassName: org.h2.Driver
+    username: igornegrao
+    password: root
+
+  # Configurações de e-mail
+  mail:
+    host: ${MAIL_HOST:sandbox.smtp.mailtrap.io}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            trust: ${MAIL_HOST:sandbox.smtp.mailtrap.io}
+        debug: true
+
+  # Configurações do H2 Database e JPA
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop # Altere de 'validate' para 'create-drop' para desenvolvimento com H2
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Logging útil para diagnosticar envio de e-mail
+logging:
+  level:
+    org.springframework.mail: DEBUG
+    org.springframework.mail.javamail: DEBUG
+    javax.mail: DEBUG

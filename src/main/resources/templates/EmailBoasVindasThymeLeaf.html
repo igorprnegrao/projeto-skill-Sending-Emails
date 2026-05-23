@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo ao PoliticBase</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .header {
+            background-color: #1a365d;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+        }
+        .highlight-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #1a365d;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .footer {
+            background-color: #f1f5f9;
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Politic Base TI</h1>
+    </div>
+
+    <div class="content">
+        <p>Olá, <strong th:text="${user.primeiroNome}">Usuário</strong>!</p>
+
+        <p>Seu cadastro foi realizado com sucesso. Estamos muito felizes em ter você conosco!</p>
+
+        <p>Você acaba de ganhar <strong>7 dias de acesso gratuito</strong> para explorar todos os recursos do nosso sistema.</p>
+
+        <div class="highlight-box">
+            <p><strong>Detalhes da sua assinatura:</strong></p>
+            <ul>
+                <li><strong>Plano:</strong> <span>Bronze</span></li>
+                <li><strong>Vencimento do teste:</strong> <span>19-11-2027</span></li>
+                <li><strong>Valor da mensalidade futura:</strong> <span>30-12-2029</span></li>
+            </ul>
+        </div>
+
+        <p><strong>Métodos de pagamento aceitos:</strong> PIX, Boleto e Cartão de Crédito.</p>
+
+        <p>Para configurar sua conta ou realizar o upgrade definitivo, acesse seu painel:</p>
+
+        <div style="text-align: center;">
+            <a href="https://politicbase.com.br/painel" class="button">Acessar Meu Painel</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 PoliticBase. Todos os direitos reservados.</p>
+        <p>Este é um e-mail automático, por favor não responda.</p>
+    </div>
+</div>
+</body>
+</html>
