@@ -301,25 +301,6 @@ Variáveis substituídas em runtime:
 - Visualize emails enviados em tempo real
 - Confira se templates foram renderizados corretamente
 
----
-
-## Tratamento de Erros Comuns
-
-### ❌ `400 Bad Request` - Validação falhou
-**Causa**: Faltou campo obrigatório ou violou constraint
-**Solução**: Confira os campos: `primeiroNome`, `ultimoNome`, `email`, `password`, `endereco.contato` (padrão: `55 (XX) XXXXX-XXXX`)
-
-### ❌ `422 Unprocessable Entity` - Duplicação de dados
-**Causa**: Email ou telefone já cadastrado
-**Solução**: Use outro email/telefone de teste
-
-### ❌ SMTP timeout / 535 Authentication Failed
-**Causa**: Credenciais Mailtrap incorretas no `.env`
-**Solução**: Confirme `MAIL_USERNAME` e `MAIL_PASSWORD` no painel Mailtrap
-
-### ❌ Email não chegando
-**Causa**: Mailtrap em sandbox (emails não saem de verdade)
-**Solução**: Confira Mailtrap inbox; para produção, mude para servidor SMTP real
 
 ---
 
@@ -395,17 +376,6 @@ MAIL_PASSWORD=senha-verdadeira
 # Email deve chegar na caixa de entrada real
 ```
 
----
-
-## Próximas Melhorias
-
-- [ ] Adicionar banco de dados real (PostgreSQL)
-- [ ] Implementar fila de mensagens (RabbitMQ / Kafka)
-- [ ] Adicionar autenticação OAuth2
-- [ ] Testes unitários com JUnit 5 + Mockito
-- [ ] Documentação OpenAPI (Swagger)
-- [ ] Resgate de emails não entregues (retry logic)
-- [ ] Rate limiting por usuário
 
 ---
 
@@ -415,9 +385,5 @@ MAIL_PASSWORD=senha-verdadeira
 
 Projeto desenvolvido para fins acadêmicos e prática de desenvolvimento backend com **Java, Spring Boot, Thymeleaf e SMTP**.
 
----
 
-## Licença
-
-Este projeto é de código aberto e pode ser usado livremente para fins educacionais.
 
